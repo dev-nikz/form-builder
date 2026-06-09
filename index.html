@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Builder</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="brand">
+          <span class="brand__mark">F</span>
+          <div class="title-block">
+            <input id="formTitle" class="form-title" maxlength="200" placeholder="Untitled form">
+            <div class="subline">
+              <span class="muted">Submits to</span>
+              <input id="submitUrl" class="submit-url" spellcheck="false">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span id="titleCount" class="counter">0/200</span>
+        <button id="btnUndo" class="icon-btn" title="Undo (Ctrl+Z)" disabled></button>
+        <button id="btnRedo" class="icon-btn" title="Redo (Ctrl+Y)" disabled></button>
+        <button id="btnPreview" class="btn-outline">Preview</button>
+      </div>
+    </header>
+
+    <!-- Main tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="editor">Form Editor</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <!-- Editor panel: two columns -->
+    <main id="panel-editor" class="layout">
+      <!-- Left: canvas -->
+      <section class="canvas-wrap">
+        <div class="canvas-tools">
+          <span class="muted small">Drop zone</span>
+          <button id="btnClear" class="link-btn">Clear all</button>
+        </div>
+        <div id="canvas" class="canvas"></div>
+      </section>
+
+      <!-- Right: palette -->
+      <aside class="palette">
+        <div class="subtabs">
+          <button class="subtab active" data-sub="add">Add Fields</button>
+          <button class="subtab" data-sub="options">Field Options</button>
+        </div>
+
+        <div id="subAdd" class="subpanel">
+          <div id="paletteTiles"></div>
+        </div>
+
+        <div id="subOptions" class="subpanel" hidden>
+          <div id="optionsBody"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Settings panel (placeholder, not part of the assignment scope) -->
+    <main id="panel-settings" class="settings" hidden>
+      <div class="settings__card">
+        <h3>Settings</h3>
+        <p class="muted">This tab is intentionally left as a placeholder — only the Form Editor is functional, as noted in the brief.</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="btnCancel" class="btn-outline">Cancel</button>
+      <button id="btnNext" class="btn-primary">Next</button>
+    </footer>
+  </div>
+
+  <!-- Live preview overlay -->
+  <div id="preview" class="overlay" hidden>
+    <div class="overlay__panel">
+      <div class="overlay__head">
+        <strong>Form preview</strong>
+        <button id="btnClosePreview" class="icon-btn"></button>
+      </div>
+      <form id="previewForm" class="preview-form"></form>
+    </div>
+  </div>
+
+  <!-- JSON output modal -->
+  <div id="jsonModal" class="overlay" hidden>
+    <div class="overlay__panel">
+      <div class="overlay__head">
+        <strong>Form JSON schema</strong>
+        <div>
+          <button id="btnCopyJson" class="btn-outline small">Copy</button>
+          <button id="btnCloseJson" class="icon-btn"></button>
+        </div>
+      </div>
+      <pre id="jsonOut" class="json-out"></pre>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Inject the inline icons that the static header buttons need.
+    document.getElementById('btnUndo').innerHTML = icon('undo');
+    document.getElementById('btnRedo').innerHTML = icon('redo');
+    document.getElementById('btnClosePreview').innerHTML = icon('x');
+    document.getElementById('btnCloseJson').innerHTML = icon('x');
+  </script>
+</body>
+</html>
